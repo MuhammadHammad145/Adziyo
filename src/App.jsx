@@ -228,6 +228,20 @@ const handleDelete = (id) => {
                 </div>
               ))}
             </Col>
+            <Col span={24}>
+
+              {todos.map((todo) => (
+                <div key={todo.id} style={{ marginBottom: '16px', border: '1px solid #ddd', padding: '12px', borderRadius: '8px' }}>
+                  <h3>{todo.title}</h3>
+                  <p><strong>Location:</strong> {todo.location}</p>
+                  <p><strong>Description:</strong> {todo.description}</p>
+                  <Space>
+                    <Button onClick={() => handleUpdate(todo.id)}>Update</Button>
+                    <Button danger onClick={() => handleDelete(todo.id)}>Delete</Button>
+                  </Space>
+                </div>
+              ))}
+            </Col>
           </Row>
         </main>
         <Register />
